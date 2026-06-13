@@ -1,0 +1,30 @@
+<h1><%= @user.name %></h1>
+
+<p>Email: <%= @user.email %></p>
+<p>Admin: <%= @user.admin %></p>
+
+<h2>Orders</h2>
+
+<% if @user.orders.empty? %>
+  <p>No orders yet.</p>
+<% else %>
+  <% @user.orders.each do |order| %>
+    <p>
+      <%= link_to "Order ##{order.id}", order_path(order) %>
+      -
+      <%= order.created_at.strftime("%B %d, %Y") %>
+    </p>
+  <% end %>
+<% end %>
+
+<h2>Favorites</h2>
+
+<% if @user.favorites.empty? %>
+  <p>No favorites yet.</p>
+<% else %>
+  <% @user.favorites.each do |favorite| %>
+    <p>
+      <%= link_to favorite.product.name, product_path(favorite.product) %>
+    </p>
+  <% end %>
+<% end %>

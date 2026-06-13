@@ -1,0 +1,30 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @product %>
+
+<div>
+  <% if admin? %>
+    <%= link_to "Edit this product", edit_product_path(@product) %> |
+    <%= link_to "Back to products", products_path %>
+    <%= button_to "Destroy this product", @product, method: :delete %>
+  <% else %>
+    <%= link_to "Back to catalog", root_path %>
+  <% end %>
+  <% if logged_in? %>
+    <%= button_to "Add to Cart", cartitems_path(product_id: @product.id), method: :post %>
+  <% else %>
+    <%= link_to "Log in to Add to Cart", login_path %>
+  <% end %>
+</div>
+
+<% if logged_in? %>
+  <% favorite = current_user.favorites.find_by(product: @product) %>
+
+  <% if favorite %>
+    <%= button_to "Remove from Favorites", favorite_path(favorite), method: :delete %>
+  <% else %>
+    <%= button_to "Add to Favorites", favorites_path(product_id: @product.id), method: :post %>
+  <% end %>
+<% else %>
+  <p><%= link_to "Log in", login_path %> to favorite this product.</p>
+<% end %>

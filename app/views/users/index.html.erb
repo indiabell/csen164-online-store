@@ -1,0 +1,23 @@
+<h1>All Users</h1>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Admin?</th>
+    <th>Orders</th>
+    <th>Favorites</th>
+    <th></th>
+  </tr>
+
+  <% @users.each do |user| %>
+    <tr>
+      <td><%= user.name %></td>
+      <td><%= user.email %></td>
+      <td><%= user.admin %></td>
+      <td><%= user.orders.count %></td>
+      <td><%= user.favorites.count %></td>
+      <td><%= link_to "View", user_path(user) %></td>
+    </tr>
+  <% end %>
+</table>

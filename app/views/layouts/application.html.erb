@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Myapp" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Myapp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="<%= controller.controller_name %>">
+    <div id="banner">
+      <%= image_tag("logo.png", style: "width:85px;") %>
+      <%= "Hirono Shop" %>
+    </div>
+    <div id="nav" style="padding:20px;">
+      <%= link_to "Catalog", root_path %> |
+      <% if logged_in? %>
+        Logged in as <%= current_user.name %> |
+        <% if admin? %>
+          <%= link_to "Manage Products", products_path %> |
+          <%= link_to "Manage Users", users_path %> |
+          <%= link_to "All Orders", orders_path %> |
+        <% else %>
+          <%= link_to "My Orders", orders_path %> |
+          <%= link_to "My Favorites", favorites_path %> |
+        <% end %>
+      <% else %>
+        <%= link_to "Sign Up", signup_path %> |
+        <%= link_to "Log In", login_path %>
+        <br>
+      <% end %>
+    </div>
+    <div style="padding-left:15px; padding-bottom:20px;">
+      <%= button_to "Log Out", logout_path, method: :delete %>
+    </div>
+    <div id="columns">
+      <div id="side">
+        Your Cart
+        <% if logged_in? && @cart %>
+          <%= render(@cart) %>
+        <% else %>
+          <p>Please log in to use your cart.</p>
+        <% end %>
+      </div>
+      <div id="main">
+        <p style="color: green"><%= notice %></p>
+        <p style="color: red"><%= alert %></p>
+        <%= yield %>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+<h1>My Favorites</h1>
+
+<% if @favorites.empty? %>
+  <p>You have no favorite products yet.</p>
+<% else %>
+  <% @favorites.each do |favorite| %>
+    <div>
+      <h2><%= link_to favorite.product.name, product_path(favorite.product) %></h2>
+      <p><%= favorite.product.description %></p>
+      <p><%= number_to_currency(favorite.product.price) %></p>
+
+      <%= button_to "Remove", favorite_path(favorite), method: :delete %>
+    </div>
+  <% end %>
+<% end %>

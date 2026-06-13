@@ -1,0 +1,44 @@
+<h1>Product Catalog</h1>
+
+<%= form_with url: root_path, method: :get do |form| %>
+  <%= form.label :q, "Search products:" %>
+  <%= form.text_field :q, value: params[:q] %>
+  <%= form.submit "Search" %>
+<% end %>
+
+<% if params[:q].present? %>
+  <p>Showing results for "<%= params[:q] %>"</p>
+<% end %>
+
+<% @allproducts.each do |product| %>
+  <div style="float:left; margin: 15px;">
+    <div>
+      <%= link_to product_path(product) do %>
+        <%= image_tag(product.image, style: "width:200px;") %>
+      <% end %>
+    </div>
+
+    <h2><%= link_to product.name, product_path(product) %></h2>
+
+    <p><%= product.description %></p>
+    <p><%= number_to_currency(product.price) %></p>
+
+    <% if logged_in? %>
+    <%= button_to "Add to Cart", cartitems_path(product_id: product.id), method: :post %>
+    <% else %>
+        <%= link_to "Log in to Add to Cart", login_path %>
+    <% end %>
+
+    <% if logged_in? %>
+      <% favorite = current_user.favorites.find_by(product: product) %>
+
+      <% if favorite %>
+        <%= button_to "Remove from Favorites", favorite_path(favorite), method: :delete %>
+      <% else %>
+        <%= button_to "Add to Favorites", favorites_path(product_id: product.id), method: :post %>
+      <% end %>
+    <% else %>
+      <p><%= link_to "Log in", login_path %> to favorite this product.</p>
+    <% end %>
+  </div>
+<% end %>

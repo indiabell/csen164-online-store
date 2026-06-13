@@ -1,0 +1,30 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @order %>
+
+<h2>Items in this order</h2>
+
+<% if @order.cartitems.empty? %>
+  <p>No items found for this order.</p>
+<% else %>
+  <ul>
+    <% @order.cartitems.each do |item| %>
+      <li>
+        <%= item.product.name %> -
+        Quantity: <%= item.quantity %> -
+        Price: <%= number_to_currency(item.product.price) %> -
+        Item total: <%= number_to_currency(item.item_total_price) %>
+      </li>
+    <% end %>
+  </ul>
+
+  <p>
+    <strong>Order total:</strong>
+    <%= number_to_currency(@order.cartitems.sum { |item| item.item_total_price }) %>
+  </p>
+<% end %>
+
+<div>
+  <%= link_to "Edit this order", edit_order_path(@order) %> |
+  <%= link_to "Back to orders", orders_path %>
+</div>
